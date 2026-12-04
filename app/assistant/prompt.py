@@ -64,8 +64,14 @@ O contexto é a única fonte de verdade. Documentos podem ser atualizados ou rev
 
 
 def system_prompt() -> str:
+    # A data e a hora vão no FIM do prompt (ADR-003). O cache do provider
+    # é por prefixo: com a data no início, os primeiros tokens mudavam a
+    # cada chamada e o prefixo estável nunca era reaproveitado (INC-04).
+    # O MANUAL é longo e idêntico em todas as chamadas, então o prefixo
+    # dele (bem acima de 1.024 tokens) passa a ser cacheado — e o modelo
+    # continua recebendo a data e a hora atuais em toda chamada.
     now = datetime.now(BRT).isoformat()
-    return f"Data e hora atual: {now}\n\n{MANUAL}"
+    return f"{MANUAL}\n\nData e hora atual: {now}"
 
 
 def employee_block(employee: dict) -> str:

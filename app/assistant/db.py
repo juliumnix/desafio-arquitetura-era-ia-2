@@ -42,6 +42,12 @@ CREATE TABLE IF NOT EXISTS semantic_cache (
     response   JSONB NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- A chave do cache inclui o tenant (ADR-001): as respostas cacheadas
+-- precisam saber a qual empresa pertencem, para serem consultadas e
+-- invalidadas por tenant. O ALTER é idempotente para bancos já criados.
+ALTER TABLE answer_cache ADD COLUMN IF NOT EXISTS tenant_id TEXT;
+ALTER TABLE semantic_cache ADD COLUMN IF NOT EXISTS tenant_id TEXT;
 """
 
 

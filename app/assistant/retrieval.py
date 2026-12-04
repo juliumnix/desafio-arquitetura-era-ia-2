@@ -1,4 +1,4 @@
-from . import config, db
+from . import config, db, sanitize
 
 
 def search(tenant_id: str, embedding: list[float], k: int = config.RETRIEVAL_TOP_K) -> list[dict]:
@@ -10,4 +10,8 @@ def search(tenant_id: str, embedding: list[float], k: int = config.RETRIEVAL_TOP
             "WHERE tenant_id = %s ORDER BY embedding <=> %s::vector LIMIT %s",
             (vector, tenant_id, vector, k),
         ).fetchall()
-    return [{"doc_id": r[0], "title": r[1], "content": r[2], "similarity": float(r[3])} for r in rows]
+    # Segunda camada da defesa do INC-05 (ADR-004): mesmo um trecho
+    # gravado antes da correção é limpo antes de ir para o modelo.
+    return [{"doc_id": r[0], "title": r[1],
+             "content": sanitize.sanitize_context(r[2]), "similarity": float(r[3])}
+            for r in rows]
