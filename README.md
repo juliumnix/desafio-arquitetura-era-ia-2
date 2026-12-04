@@ -137,9 +137,18 @@ exige que ele passe.
 O workflow `.github/workflows/gate.yml` sobe o ambiente e roda o gate
 em todo push na `main` e em todo pull request.
 
-- Execução aprovada na `main`: <!-- CI-PASS-LINK -->
-- Execução reprovada por uma correção desfeita de propósito (PR que
-  reverte a correção do INC-01): <!-- CI-FAIL-LINK -->
+> **Pendente:** o arquivo do workflow ainda não está no fork. A
+> integração do GitHub usada para o push não tem permissão para criar
+> arquivos em `.github/workflows/` (a API devolve 403), então o
+> arquivo precisa ser adicionado pela interface web do GitHub (o
+> conteúdo está em `.github/workflows/gate.yml` neste repositório).
+> Depois que ele estiver na `main`, os links abaixo serão preenchidos
+> com as execuções reais — uma aprovada na `main` e uma reprovada por
+> um PR que reverte a correção do INC-01.
+>
+> - Execução aprovada na `main`: (a preencher)
+> - Execução reprovada por uma correção desfeita de propósito (PR que
+>   reverte a correção do INC-01): (a preencher)
 
 ## Mapa de decisões
 
