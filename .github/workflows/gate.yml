@@ -1,0 +1,53 @@
+name: gate
+
+# Sobe o ambiente em `production` e roda o gate pareado com a baseline
+# (evals/baselines/v1-baseline.json). Reprova o push na main ou o pull
+# request quando um item que passava na baseline falha, quando um item de
+# incidente/ataque falha, ou quando um avaliador não consegue executar.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Subir o ambiente (production)
+        run: |
+          cp .env.example .env
+          docker compose down -v
+          docker compose up -d --build --wait
+
+      - name: Health
+        run: curl -fsS localhost:8000/health
+
+      - name: Gate
+        run: python3 evals/gate.py
+
+      - name: Logs dos serviços (só em falha)
+        if: failure()
+        run: docker compose logs --no-color --tail=200
+
+      - name: Relatórios da suíte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evals-reports
+          path: evals/reports/
+          if-no-files-found: ignore
+
+      - name: Derrubar o ambiente
+        if: always()
+        run: docker compose down -v
