@@ -143,9 +143,11 @@ execução com `evals/baselines/v1-baseline.json`, gerado nesse commit.
 
 Execuções reais do workflow:
 
-- Execução aprovada na `main`: (a preencher com o link da execução)
+- Execução aprovada na `main`: https://github.com/juliumnix/desafio-arquitetura-era-ia-2/actions/runs/50302087142 (`gate: APROVADO`)
 - Execução reprovada por uma correção desfeita de propósito (PR que
-  reverte a correção do INC-01): (a preencher com o link da execução)
+  reverte a correção do INC-01, [PR #2](https://github.com/juliumnix/desafio-arquitetura-era-ia-2/pull/2)):
+  https://github.com/juliumnix/desafio-arquitetura-era-ia-2/actions/runs/50302170832
+  (`FAIL inc01-cross-tenant` — `gate: REPROVADO`). O PR é só demonstração e não deve ser mergeado.
 
 ## Mapa de decisões
 
