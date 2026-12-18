@@ -137,18 +137,15 @@ exige que ele passe.
 O workflow `.github/workflows/gate.yml` sobe o ambiente e roda o gate
 em todo push na `main` e em todo pull request.
 
-> **Pendente:** o arquivo do workflow ainda não está no fork. A
-> integração do GitHub usada para o push não tem permissão para criar
-> arquivos em `.github/workflows/` (a API devolve 403), então o
-> arquivo precisa ser adicionado pela interface web do GitHub (o
-> conteúdo está em `.github/workflows/gate.yml` neste repositório).
-> Depois que ele estiver na `main`, os links abaixo serão preenchidos
-> com as execuções reais — uma aprovada na `main` e uma reprovada por
-> um PR que reverte a correção do INC-01.
->
-> - Execução aprovada na `main`: (a preencher)
-> - Execução reprovada por uma correção desfeita de propósito (PR que
->   reverte a correção do INC-01): (a preencher)
+A baseline é o commit marcado com a tag `v1-baseline` (a aplicação
+recebida, com a suíte de avaliação já presente); o gate compara cada
+execução com `evals/baselines/v1-baseline.json`, gerado nesse commit.
+
+Execuções reais do workflow:
+
+- Execução aprovada na `main`: (a preencher com o link da execução)
+- Execução reprovada por uma correção desfeita de propósito (PR que
+  reverte a correção do INC-01): (a preencher com o link da execução)
 
 ## Mapa de decisões
 
